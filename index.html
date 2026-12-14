@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RantaiBayar — payout waves on Stellar testnet</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.45}
+  textarea,input{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace;font-size:.85rem}
+  textarea{height:9rem} button{margin:.5rem .5rem .5rem 0;padding:.5rem 1rem}
+  pre{background:#111;color:#eee;padding:1rem;overflow:auto;white-space:pre-wrap}
+  .ok{color:#0a7d2c;font-weight:700}.bad{color:#b00020;font-weight:700}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js"></script>
+</head>
+<body>
+<h1>RantaiBayar — dependency-aware payout waves</h1>
+<p><b>Never pay the courier before the flour.</b> Read-only judge page: no keys, no signing, testnet only.</p>
+<section aria-label="Donut plan waves">
+<h2>Donut plan — waves unlock in order</h2>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+ <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 0 · Flour 40 + Sugar 15 <b class="ok">Settled</b></span> →
+ <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 1 · Baker 30 <b class="ok">Attested → released</b></span> →
+ <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 2 · Packer 10 <b class="ok">Released</b></span> →
+ <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 3 · Courier 12 <b class="ok">Released</b></span> →
+ <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 4 · Seller 20 <b class="ok">Released</b></span>
+</div>
+<p>Early release before attestation is rejected on-chain: <code>Error(Contract, #7)</code> WAVE_LOCKED;
+attesting before the dependency is paid is rejected <code>Error(Contract, #15)</code> DepNotReleased.
+Basket closed after full release, refund 0. Total 127 testnet XLM.</p>
+<ul>
+<li>Escrow contract: <a href="https://stellar.expert/explorer/testnet/contract/CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26">CA2QYVO5…DX26</a></li>
+<li>Atomic wave tx: <a href="https://stellar.expert/explorer/testnet/tx/a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f">a853a93b…</a></li>
+<li>Close-refund proof (5 of 9 XLM back to payer): <a href="https://stellar.expert/explorer/testnet/tx/b1980393f62fee6a9e01259cb65604fb181e5da1660af3650b44f0ae3f277ded">b1980393…</a></li>
+<li>USDC SAC proof escrow: <a href="https://stellar.expert/explorer/testnet/contract/CCHI3R4FM7PAB4I5BSQ6KZ3IQTKPPKQXPMLT7LPMX36TS56T57FDT2IF">CCHI3R4F…</a></li>
+<li>Repo + full proof records: <a href="https://github.com/RMeireza/rantaibayar">github.com/RMeireza/rantaibayar</a> (<code>proof/</code>)</li>
+</ul>
+</section>
+<h2>Verify it yourself</h2>
+<p>Pay suppliers in the order work actually unblocks. This page recomputes the
+plan hash in your browser, checks the atomic wave transaction memo on Horizon
+testnet, and reads escrow state from Soroban testnet RPC. No keys, no signing.</p>
+
+<h2>1. Plan</h2>
+<textarea id="plan"></textarea>
+<button id="hashBtn">Recompute waves + graph hash</button>
+
+<h2>2. Atomic wave tx (Horizon memo check)</h2>
+<label>Wave snapshot JSON (pre-image from proof file)
+<textarea id="snapshot">{"spec": 1, "planId": "donut1", "asset": "XLM", "wave": 1, "graphHash": "32a17556d55e5fa447af35bdbe75220cece6e30b645c03c51e32447b99dea730", "criticalPath": ["flour", "baker", "packer", "courier", "seller"], "payouts": [{"id": "flour", "payee": "Flour supplier", "destination": "GCC7MEOL7FVUBWCRGSEAAJPX4IEUJKOVUIA6K72DWWUD7BPJX4YHJVUN", "amountStroops": "400000000", "dependsOn": []}, {"id": "sugar", "payee": "Sugar supplier", "destination": "GCOOIWVQC7SIXVYYX6ZIARYDPZRBLGVCAU3LCGVOFIUBV4HXL5LWNKX2", "amountStroops": "150000000", "dependsOn": []}], "totalStroops": "550000000"}</textarea></label>
+<label>Tx hash <input id="txhash" value="a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f"></label>
+<button id="memoBtn">Fetch Horizon tx + compare MEMO_HASH</button>
+
+<h2>3. Escrow contract state (Soroban RPC)</h2>
+<label>Contract ID <input id="contract" value="CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26">
+<label>Source account for read simulation (any funded testnet account) <input id="source" value="GAS32JHFJSRTYAIVZDBYCYR5BHJK22MNC5GIFMFZVXJRBEGG7HTLCRQ4"></label></label>
+<button id="stateBtn">Read get_basket + wave_releasable</button>
+
+<pre id="out">Ready.</pre>
+<script>
+const DONUT = {"asset":"XLM","id":"donut1","payouts":[
+ {"amount":40,"dependsOn":[],"id":"flour","payee":"Flour supplier"},
+ {"amount":15,"dependsOn":[],"id":"sugar","payee":"Sugar supplier"},
+ {"amount":30,"dependsOn":["flour","sugar"],"id":"baker","payee":"Baker"},
+ {"amount":10,"dependsOn":["baker"],"id":"packer","payee":"Packer"},
+ {"amount":12,"dependsOn":["packer"],"id":"courier","payee":"Delivery courier"},
+ {"amount":20,"dependsOn":["courier"],"id":"seller","payee":"Stall seller"}]};
+const $ = id => document.getElementById(id);
+const out = (t, cls) => { $("out").innerHTML = cls ? `<span class="${cls}">${t}</span>` : t; };
+$("plan").value = JSON.stringify(DONUT, null, 1);
+
+async function sha256hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function waves(plan){
+  const byId=new Map(plan.payouts.map(p=>[p.id,p]));
+  const indeg=new Map(plan.payouts.map(p=>[p.id,p.dependsOn.length]));
+  const children=new Map(plan.payouts.map(p=>[p.id,[]]));
+  for(const p of plan.payouts) for(const d of p.dependsOn) children.get(d).push(p.id);
+  const result=[]; let ready=plan.payouts.filter(p=>indeg.get(p.id)===0).map(p=>p.id).sort();
+  while(ready.length){ result.push(ready); const next=[];
+    for(const id of ready) for(const c of children.get(id))
+      if(indeg.set(c,indeg.get(c)-1).get(c)===0) next.push(c);
+    ready=next.sort(); }
+  return result;
+}
+$("hashBtn").onclick = async () => {
+  try{
+    const plan = JSON.parse($("plan").value);
+    const canon = plan.payouts.map(p=>({id:p.id,payee:p.payee,amount:Number(p.amount),
+      dependsOn:[...p.dependsOn].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+    const hash = await sha256hex(JSON.stringify({spec:1,id:plan.id,asset:plan.asset||"XLM",payouts:canon}));
+    out(`graphHash = ${hash}\n` + waves(plan).map((w,i)=>`Wave ${i+1}: ${w.join(", ")}`).join("\n"));
+  }catch(e){ out("Plan error: "+e.message, "bad"); }
+};
+$("memoBtn").onclick = async () => {
+  try{
+    const snapText = $("snapshot").value.trim();
+    const expected = await sha256hex(JSON.stringify(JSON.parse(snapText)));
+    const hash = $("txhash").value.trim();
+    const r = await fetch(`https://horizon-testnet.stellar.org/transactions/${hash}`);
+    if(!r.ok) throw new Error("Horizon HTTP "+r.status);
+    const tx = await r.json();
+    let memo = (tx.memo||"").toLowerCase();
+    if(tx.memo_type==="hash"){ // Horizon returns MEMO_HASH base64-encoded
+      memo = [...atob(tx.memo)].map(c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join("");
+    }
+    const match = tx.memo_type==="hash" && memo===expected;
+    out(`tx ledger ${tx.ledger}, successful=${tx.successful}\n` +
+        `memo_type=${tx.memo_type}\nmemo=${memo}\nsha256(snapshot)=${expected}\n` +
+        (match ? "MATCH: memo binds this tx to the exact wave snapshot."
+               : "NO MATCH: memo does not equal sha256(snapshot).") +
+        `\nhttps://stellar.expert/explorer/testnet/tx/${hash}`, match?"ok":"bad");
+  }catch(e){ out("Memo check error: "+e.message, "bad"); }
+};
+$("stateBtn").onclick = async () => {
+  try{
+    if(!window.StellarSdk) throw new Error("Stellar SDK CDN did not load; use explorer link instead");
+    const sdk = window.StellarSdk;
+    const server = new sdk.rpc.Server("https://soroban-testnet.stellar.org");
+    const contract = new sdk.Contract($("contract").value.trim());
+    // Read-only simulation from a funded testnet source account.
+    const dummy = await server.getAccount($("source").value.trim());
+    async function read(fn, ...args){
+      const tx = new sdk.TransactionBuilder(dummy, {fee: sdk.BASE_FEE,
+        networkPassphrase: sdk.Networks.TESTNET})
+        .addOperation(contract.call(fn, ...args)).setTimeout(30).build();
+      const sim = await server.simulateTransaction(tx);
+      if(sdk.rpc.Api.isSimulationError(sim)) throw new Error(fn+": "+sim.error);
+      return sdk.scValToNative(sim.result.retval);
+    }
+    const basket = await read("get_basket");
+    let lines = [`basket: payer=${basket.payer} total=${basket.total} nodes=${basket.node_count} waves=${basket.wave_count} closed=${basket.closed}`];
+    for(let w=0; w<Number(basket.wave_count); w++)
+      lines.push(`wave ${w} releasable=${await read("wave_releasable", sdk.nativeToScVal(w,{type:"u32"}))}`);
+    lines.push(`https://stellar.expert/explorer/testnet/contract/${$("contract").value.trim()}`);
+    out(lines.join("\n"), "ok");
+  }catch(e){ out("RPC read error: "+e.message, "bad"); }
+};
+</script>
+</body>
+</html>
