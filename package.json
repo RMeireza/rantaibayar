@@ -1,0 +1,19 @@
+{
+  "description": "Dependency-aware payout waves on Stellar testnet: pay suppliers in the order work actually unblocks.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "rantaibayar",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "test": "node --test",
+    "setup:testnet": "node src/friendbot-setup.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "optionalDependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
