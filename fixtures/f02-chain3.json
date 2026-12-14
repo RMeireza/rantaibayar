@@ -1,0 +1,28 @@
+{
+ "id": "f02-chain3",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "a",
+   "payee": "A",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "b",
+   "payee": "B",
+   "amount": 20,
+   "dependsOn": [
+    "a"
+   ]
+  },
+  {
+   "id": "c",
+   "payee": "C",
+   "amount": 30,
+   "dependsOn": [
+    "b"
+   ]
+  }
+ ]
+}
