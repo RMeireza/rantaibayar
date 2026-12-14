@@ -44,6 +44,7 @@ pub enum Error {
     BadAmount = 12,
     BasketClosed = 13,
     BadHash = 14,
+    DepNotReleased = 15,
 }
 
 #[contracttype]
@@ -372,6 +373,11 @@ impl RantaiEscrow {
         dn.recipient.require_auth();
         if !dn.deps.iter().any(|d| d == dep) {
             panic_with_error!(&env, Error::NotADependency);
+        }
+        // Spec/impl parity (Venice fix): delivery can only be attested
+        // after the dependency payout was actually released.
+        if node(&env, dep).status != Status::Released {
+            panic_with_error!(&env, Error::DepNotReleased);
         }
         let key = DataKey::Edge(dep, dependent);
         if env.storage().persistent().has(&key) {
