@@ -1,0 +1,48 @@
+{
+ "id": "f05-wide",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "a",
+   "payee": "A",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "b",
+   "payee": "B",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "c",
+   "payee": "C",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "d",
+   "payee": "D",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "e",
+   "payee": "E",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "f",
+   "payee": "F",
+   "amount": 50,
+   "dependsOn": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  }
+ ]
+}
