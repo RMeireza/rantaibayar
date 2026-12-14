@@ -36,12 +36,12 @@ transactions with zero real funds. The Soroban escrow enforcing release on-chain
 Stellar, Soroban, Rust, Horizon, payments, memos, Node.js, deterministic agent, supply chain, Indonesia
 
 ## Repo
-Public GitHub repo: _to publish (azeriem tap) — README has run instructions._
+Public GitHub repo: https://github.com/RMeireza/rantaibayar — README has run instructions; verify.html checks the proof in-browser.
 One-command demo: `npm run demo` · Tests: `npm test` (28 passing)
 
 ## Stellar proof
-Contract: https://stellar.expert/explorer/testnet/contract/CCC5XSDVQZKABT42ZI5UUG5ZGPIGIWENERDTXCMPLO2R5QLNZRSU46FT
-Deposit / release wave0 / attest / release wave1 tx hashes in README; early wave-1 release rejected Error(Contract, #7) WAVE_LOCKED in simulation.
+Atomic wave-1 tx: https://stellar.expert/explorer/testnet/tx/a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f (MEMO_HASH = sha256 snapshot, pre-image in proof/PROOF-DONUT-2026-12-14.json)
+Donut escrow contract: https://stellar.expert/explorer/testnet/contract/CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26 (127 XLM, 6 payees, payer != coordinator, waves 0-4 released in order, close refund 0; attest-before-release rejected #15, early release rejected #7 WAVE_LOCKED)
 
 ## Demo video (optional per rules)
 Script (<2 min): 0:00 problem (paying courier before flour) -> 0:20 plan JSON ->
@@ -56,7 +56,10 @@ Script (<2 min): 0:00 problem (paying courier before flour) -> 0:20 plan JSON ->
 
 
 ## Gemini-filtered upgrade Dec14 (atomic settlement)
-Atomic multi-op wave tx builder: wave = one Stellar transaction, payment op per payout, MEMO_HASH sha256 of canonical wave snapshot, exact stroop conservation, diamond/tie-break/cycle tests. Friendbot one-click setup (`npm run setup:testnet`, secrets env-file only). SDK optional dep; unsigned multi-op tx builds offline in tests (28/28). NOT yet submitted on testnet: no tx hash claimed. Next proof: setup:testnet -> sign wave-1 atomic tx -> submit Horizon testnet -> record hash + stellar.expert link + snapshot pre-image here.
+Atomic multi-op wave tx builder: wave = one Stellar transaction, payment op per payout, MEMO_HASH sha256 of canonical wave snapshot, exact stroop conservation, diamond/tie-break/cycle tests. Friendbot one-click setup (`npm run setup:testnet`, secrets env-file only). SDK optional dep; unsigned multi-op tx builds offline in tests (28/28). SUBMITTED on testnet 2026-12-14: tx a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f, snapshot pre-image in proof file.
 
 ## Venice-filtered upgrade Dec14
 Evidence-first: spec v1 + 20 golden fixtures + CI, attestation gating, graph-hash memos, rejected early-release demo proof, Horizon verify script, MOCKED.md. Soroban escrow deployed testnet Dec14 with recorded contract ID/tx hashes (see README). Deadline Dec30 03:00 WIB (=Dec29 15:00 UTC-5). Demo script: waves -> WAVE_LOCKED early release -> attest flour/sugar -> baker unlocks -> Horizon verify.
+
+## Venice-fix upgrade Dec14 (evening)
+Atomic wave tx submitted + snapshot recorded; donut basket escrow proof (127 XLM, payer != coordinator, close refund 0); attest() patched to require dep Released (#15) + auth tests without mock_all_auths (cargo 10/10, cargo CI job); verify.html static proof checker; LICENSE, AGENTS.md, MARKET.md added; package.json private flag dropped.
