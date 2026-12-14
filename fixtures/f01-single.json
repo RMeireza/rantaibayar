@@ -1,0 +1,12 @@
+{
+ "id": "f01-single",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "a",
+   "payee": "A",
+   "amount": 10,
+   "dependsOn": []
+  }
+ ]
+}
