@@ -1,6 +1,9 @@
 extern crate std;
 use super::*;
-use soroban_sdk::{testutils::Address as _, token, Address, Bytes, Env, Vec};
+use soroban_sdk::{
+    testutils::{Address as _, MockAuth, MockAuthInvoke},
+    token, Address, Bytes, Env, IntoVal, Vec,
+};
 
 
 // SDK 30 try_* shape: contract errors surface as soroban_sdk::Error
@@ -21,6 +24,8 @@ struct Fixture {
     client: RantaiEscrowClient<'static>,
     token: token::Client<'static>,
     payer: Address,
+    coordinator: Address,
+    cid: Address,
     a: Address, // wave 0 recipient
     b: Address, // wave 1 recipient, depends on a
 }
@@ -72,6 +77,8 @@ fn fixture() -> Fixture {
     Fixture {
         env,
         client,
+        coordinator,
+        cid,
         token: token_client,
         payer,
         a,
@@ -113,6 +120,7 @@ fn early_release_is_wave_locked_and_moves_nothing() {
 #[test]
 fn double_attest_rejected() {
     let f = fixture();
+    f.client.release(&0);
     f.client.attest(&0, &1);
     assert_contract_error!(f.client.try_attest(&0, &1), Error::AlreadyAttested);
 }
@@ -162,4 +170,42 @@ fn double_release_rejected() {
     let f = fixture();
     f.client.release(&0);
     assert_contract_error!(f.client.try_release(&0), Error::WaveAlreadyReleased);
+}
+
+#[test]
+fn attest_before_dep_released_rejected() {
+    let f = fixture();
+    // Wave 0 not released yet: delivery cannot be attested (spec parity).
+    assert_contract_error!(f.client.try_attest(&0, &1), Error::DepNotReleased);
+    assert!(!f.client.is_attested(&0, &1));
+}
+
+#[test]
+fn release_without_coordinator_auth_fails() {
+    let f = fixture();
+    // Disable mock_all_auths: no authorization entries at all.
+    f.env.set_auths(&[]);
+    assert!(f.client.try_release(&0).is_err());
+    assert_eq!(f.token.balance(&f.a), 0);
+}
+
+#[test]
+fn attest_requires_dependent_recipient_auth() {
+    let f = fixture();
+    f.client.release(&0); // under mock_all_auths from fixture
+    f.env.set_auths(&[]); // disable mock_all_auths
+    // Only the payer authorizes: attest must fail (recipient b did not).
+    f.client.mock_auths(&[MockAuth {
+        address: &f.payer,
+        invoke: &MockAuthInvoke {
+            contract: &f.cid,
+            fn_name: "attest",
+            args: (0u32, 1u32).into_val(&f.env),
+            sub_invokes: &[],
+        },
+    }]);
+    assert!(f.client.try_attest(&0, &1).is_err());
+    assert!(!f.client.is_attested(&0, &1));
+    // Positive recipient-auth path is exercised on testnet in
+    // src/proof-donut.mjs (each attest tx is signed by the recipient).
 }
