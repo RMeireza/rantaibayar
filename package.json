@@ -5,15 +5,27 @@
   },
   "license": "MIT",
   "name": "rantaibayar",
-  "private": true,
   "scripts": {
     "demo": "node src/demo.mjs",
     "test": "node --test",
-    "setup:testnet": "node src/friendbot-setup.mjs"
+    "setup:testnet": "node src/friendbot-setup.mjs",
+    "proof:donut": "node src/proof-donut.mjs"
   },
   "type": "module",
   "version": "0.1.0",
   "optionalDependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RMeireza/rantaibayar"
+  },
+  "homepage": "https://github.com/RMeireza/rantaibayar",
+  "keywords": [
+    "stellar",
+    "soroban",
+    "escrow",
+    "supply-chain",
+    "payments"
+  ]
 }
