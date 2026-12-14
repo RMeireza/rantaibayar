@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "network": "testnet",
+  "note": "Throwaway Friendbot accounts; public keys + hashes only, no secrets.",
+  "closeRefundProof": {
+    "asset": "XLM (native SAC)",
+    "sacContractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "contractId": "CCCC5K62T7VCHQTOL74Z7T6BQEXFDSTOQ5MORDIIZ2ZPKMWFPBET6XEA",
+    "contractExplorer": "https://stellar.expert/explorer/testnet/contract/CCCC5K62T7VCHQTOL74Z7T6BQEXFDSTOQ5MORDIIZ2ZPKMWFPBET6XEA",
+    "accounts": {
+      "payer": "GAFKTNUOQHDNGONGFPLLUN6GVMUJ2LQPEQSB5OXZ7DTUC2AJJLIEWNXB",
+      "coordinator": "GDYGPXC5W5Y35K3LKI6A7RK2PKTEYSO5C627NRHFDWMLU6WNY6RQ6PCM",
+      "wave0Recipient": "GD3SKVCFI6HU47EQSPV6LLLRWWQHRJNPSFNWJDLHKG6SKNC5NEU2QA2R",
+      "wave1Recipient": "GARRCA3IJHJ2RXJFHGRPXVHJTDKJPO3UZIS4EA3ZALKH2FVKX5O65DOJ"
+    },
+    "basket": "9 XLM: wave0 supplier 4, wave1 baker 5 (dep wave0)",
+    "tx": {
+      "uploadWasm": "caf775492ebc33991c1c7b78b78873f1210f4f8304c1a4905e4d14d162381d2f",
+      "deploy": "2a3096542e2e96b12e4041668c91a731c702a0e5b5aa3e1dfb3430c9e2dcdb25",
+      "init": "f4d2bb4253e8274f83d1b60b8e8eb01651ca540776993dd714e3e088df4b7573",
+      "deposit": "a1c0a177d5a7f5fb004fc654efe9f655e36ca6f5c9d7f9a1855ed4de6b750346",
+      "releaseWave0": "4374071bfc75dd80b29d80956bf1f51f4760b2f3c05b50bbe241eead22bec0fe",
+      "closeRefund": "b1980393f62fee6a9e01259cb65604fb181e5da1660af3650b44f0ae3f277ded"
+    },
+    "explorer": {
+      "deposit": "https://stellar.expert/explorer/testnet/tx/a1c0a177d5a7f5fb004fc654efe9f655e36ca6f5c9d7f9a1855ed4de6b750346",
+      "releaseWave0": "https://stellar.expert/explorer/testnet/tx/4374071bfc75dd80b29d80956bf1f51f4760b2f3c05b50bbe241eead22bec0fe",
+      "closeRefund": "https://stellar.expert/explorer/testnet/tx/b1980393f62fee6a9e01259cb65604fb181e5da1660af3650b44f0ae3f277ded"
+    },
+    "refundStroops": "50000000",
+    "refundXlm": 5
+  },
+  "usdcSacProof": {
+    "asset": "USDC (testnet SAC, self-issued test asset, not Circle USDC)",
+    "issuer": "GBU22WIF7WPNG537YCG3HA36DSN3UQO6BOIIU4Q6DQTU6RAFLVMR6UKF",
+    "sacContractId": "CBZ77ZXM5LEDE5ML2VXFVFQHW72UPAR4LMEKT4N4YFV4CYD6CVBLSRUS",
+    "sacExplorer": "https://stellar.expert/explorer/testnet/contract/CBZ77ZXM5LEDE5ML2VXFVFQHW72UPAR4LMEKT4N4YFV4CYD6CVBLSRUS",
+    "contractId": "CCHI3R4FM7PAB4I5BSQ6KZ3IQTKPPKQXPMLT7LPMX36TS56T57FDT2IF",
+    "contractExplorer": "https://stellar.expert/explorer/testnet/contract/CCHI3R4FM7PAB4I5BSQ6KZ3IQTKPPKQXPMLT7LPMX36TS56T57FDT2IF",
+    "accounts": {
+      "payer": "GDXEPGZIFN7KI27CC64XBGPB45UN3AB3BCAXSFEZVX2XXBSEOWH4X7CR",
+      "coordinator": "GBIGCYMCP7EBXRRXTUZDNHWX2LZZ73RAY2C5ANQYQQ4JLRLLFYCW34EE",
+      "wave0Recipient": "GBG6JXIL7CSGPN5AXU7EMGDYYH2N4XRRLNB3ICBZ2BL7SRO4K4AQ3FQD",
+      "wave1Recipient": "GAVZNBUEUS544LSPUGBPA2YTHRY5ZWVBT26A76HAN62675JZECOKSYXC"
+    },
+    "basket": "40 USDC: wave0 supplier 15, wave1 baker 25 (dep wave0)",
+    "tx": {
+      "trustlines": {
+        "payer": "2c18d643241581502ccf54cf524a9e93c0d9f2e31e931ee4d12d20ccd2a937e8",
+        "supplier": "e2bcdff00925a815a6bcbbe954fe25dbec1c199e2d1ead1987b9dc2db3d9d9dc",
+        "baker": "9b47cb37d4b59cf48cdfdfcf07f9d687af927e2e3fd32c5394f05d0fee5bc9db"
+      },
+      "mintToPayer": "51bb7a0289d616177f0dc0481be76e8d2d4ec7b3077be15294a74dba9c9f2c11",
+      "sacDeploy": "1483244d2f652b7a25806b843daf8b1b0f098bfc03ab71df524f6fc99e4f8603",
+      "uploadWasm": "3c5ed4c6bf890f0ff9dee116526d9ad76e1336ae4e49d924f5697787c7cfe94b",
+      "deploy": "70451c5b1fe2439d95d897fb34ecc0333e1d2eb942b8bb939962df4e6e90be8e",
+      "init": "7f1ccc817a157a4c87cc91dbe0be2eb8c5c4acced734bd8db5db61369dfe1aef",
+      "deposit": "2e3bfa44b46bb378d9ed120d6bdd41b28bf9734ad289c467fcbf47b7ef6ac983",
+      "releaseWave0": "040458109e74964e09784ec1b67e0be19c74e74e06d1b2ecc5ae65b626b420e8",
+      "attestWave0ByBaker": "89e12e4d824630b0bf2b5f2d9c7be67924c5f4cd431df77b229c9e2395ff7ee2",
+      "releaseWave1": "173ce703ae407830fabbf8405a3dd06e82214e529809a38af4baf8dd471b1cf1",
+      "close": "b3e3203ce4d1f60262611940d79bdca7014bfb21515bff8b2d838a2897aa97f2"
+    },
+    "explorer": {
+      "deposit": "https://stellar.expert/explorer/testnet/tx/2e3bfa44b46bb378d9ed120d6bdd41b28bf9734ad289c467fcbf47b7ef6ac983",
+      "releaseWave0": "https://stellar.expert/explorer/testnet/tx/040458109e74964e09784ec1b67e0be19c74e74e06d1b2ecc5ae65b626b420e8",
+      "attest": "https://stellar.expert/explorer/testnet/tx/89e12e4d824630b0bf2b5f2d9c7be67924c5f4cd431df77b229c9e2395ff7ee2",
+      "releaseWave1": "https://stellar.expert/explorer/testnet/tx/173ce703ae407830fabbf8405a3dd06e82214e529809a38af4baf8dd471b1cf1",
+      "close": "https://stellar.expert/explorer/testnet/tx/b3e3203ce4d1f60262611940d79bdca7014bfb21515bff8b2d838a2897aa97f2"
+    },
+    "refundBaseUnits": "0"
+  }
+}
