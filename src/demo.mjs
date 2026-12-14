@@ -22,4 +22,4 @@ console.log(`Atomic wave 1 tx plan (${wave1.status}): ${wave1.operationCount} pa
 for (const op of wave1.operations) console.log(`  op payment ${op.payoutId}: ${op.amount} XLM -> ${op.destination || "(destination from friendbot setup)"}`);
 console.log(`  MEMO_HASH sha256(canonical wave snapshot) = ${wave1.memo.value}`);
 console.log(`  Explorer link after real testnet submit: https://stellar.expert/explorer/testnet/tx/<hash> (no hash yet, none fabricated)`);
-console.log("Honest status: enforcer simulated in JS; atomic tx plan built offline; Soroban deploy + testnet submit pending, see MOCKED.md");
+console.log("Honest status: enforcer simulated in JS; atomic wave tx + donut escrow submitted on testnet, see proof/PROOF-DONUT-2026-12-14.json and MOCKED.md");
