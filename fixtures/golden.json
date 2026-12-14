@@ -1,0 +1,561 @@
+{
+ "f01-single": {
+  "graphHash": "3469c99f929f829933a4420a3766eaeebb4fcc330bed1ad46c8761e2cd3f8889",
+  "waves": [
+   [
+    "a"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "a"
+   ],
+   "total": 10
+  },
+  "topBlocker": "a",
+  "releasable": [
+   "a"
+  ]
+ },
+ "f02-chain3": {
+  "graphHash": "b0e4d581615c52e018f44117ddc5191513607f3848f809824194ceae5b483d70",
+  "waves": [
+   [
+    "a"
+   ],
+   [
+    "b"
+   ],
+   [
+    "c"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "a",
+    "b",
+    "c"
+   ],
+   "total": 60
+  },
+  "topBlocker": "a",
+  "releasable": [
+   "a"
+  ]
+ },
+ "f03-diamond": {
+  "graphHash": "b742242cc93a24a51e49ce9e60ec47d73e55500f076f9b66d4d96efe58d5c0e1",
+  "waves": [
+   [
+    "a"
+   ],
+   [
+    "b",
+    "c"
+   ],
+   [
+    "d"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "a",
+    "b",
+    "d"
+   ],
+   "total": 30
+  },
+  "topBlocker": "a",
+  "releasable": [
+   "a"
+  ]
+ },
+ "f04-two-roots": {
+  "graphHash": "8c4e463c5d88759f7e2d9e84f3ea0d1462f06ac0d0500f45fb87a3fc5afee107",
+  "waves": [
+   [
+    "x",
+    "y"
+   ],
+   [
+    "z"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "y",
+    "z"
+   ],
+   "total": 16
+  },
+  "topBlocker": "y",
+  "releasable": [
+   "x",
+   "y"
+  ]
+ },
+ "f05-wide": {
+  "graphHash": "8f1064698ce4bf2238e39c55cc7535b73a2c3c21cb2c4d8bb609e926633d94d8",
+  "waves": [
+   [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   [
+    "f"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "a",
+    "f"
+   ],
+   "total": 60
+  },
+  "topBlocker": "a",
+  "releasable": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ]
+ },
+ "f06-deep": {
+  "graphHash": "dffd0ea6f61eb987cf397739a19e4cdcabe5ffbe328465eaa6f54adc65fa8146",
+  "waves": [
+   [
+    "n0"
+   ],
+   [
+    "n1"
+   ],
+   [
+    "n2"
+   ],
+   [
+    "n3"
+   ],
+   [
+    "n4"
+   ],
+   [
+    "n5"
+   ],
+   [
+    "n6"
+   ],
+   [
+    "n7"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "n0",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "total": 36
+  },
+  "topBlocker": "n0",
+  "releasable": [
+   "n0"
+  ]
+ },
+ "f07-mix7": {
+  "graphHash": "32228f1333d7b3ab6dc5ff884b988ac1a7c73e236ef62a2a7f6b7c797b5dac10",
+  "waves": [
+   [
+    "p0",
+    "p1",
+    "p3"
+   ],
+   [
+    "p2",
+    "p4"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p3",
+    "p4"
+   ],
+   "total": 63
+  },
+  "topBlocker": "p3",
+  "releasable": [
+   "p0",
+   "p1",
+   "p3"
+  ]
+ },
+ "f08-mix8": {
+  "graphHash": "3705a66fa1dbc49e7f9d3e22899b4d1b643f2cfcafddc556d635af35058bf2a5",
+  "waves": [
+   [
+    "p0",
+    "p2",
+    "p4"
+   ],
+   [
+    "p1",
+    "p3",
+    "p5"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p4",
+    "p5"
+   ],
+   "total": 88
+  },
+  "topBlocker": "p4",
+  "releasable": [
+   "p0",
+   "p2",
+   "p4"
+  ]
+ },
+ "f09-mix9": {
+  "graphHash": "b1ee1a582dda3922410334637c746a7f282c8dfad1f2716dc00e5a6f0d7e90e1",
+  "waves": [
+   [
+    "p0",
+    "p1"
+   ],
+   [
+    "p2",
+    "p3"
+   ],
+   [
+    "p4",
+    "p5"
+   ],
+   [
+    "p6"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p1",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "total": 171
+  },
+  "topBlocker": "p1",
+  "releasable": [
+   "p0",
+   "p1"
+  ]
+ },
+ "f10-mix10": {
+  "graphHash": "4904c8f3409cf6a836b3bcd5a0c344f909190e0bf37c32ddc191a6b76697a26e",
+  "waves": [
+   [
+    "p0",
+    "p2"
+   ],
+   [
+    "p1"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p0",
+    "p1"
+   ],
+   "total": 30
+  },
+  "topBlocker": "p0",
+  "releasable": [
+   "p0",
+   "p2"
+  ]
+ },
+ "f11-mix11": {
+  "graphHash": "da836c010fff1c2a7295cb8b74d04c24e7e041127f4995e6da0cc9da4e4fc54c",
+  "waves": [
+   [
+    "p0",
+    "p1",
+    "p3"
+   ],
+   [
+    "p2"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p1",
+    "p2"
+   ],
+   "total": 55
+  },
+  "topBlocker": "p1",
+  "releasable": [
+   "p0",
+   "p1",
+   "p3"
+  ]
+ },
+ "f12-mix12": {
+  "graphHash": "1f69fc0835a3edee65e84d984c7bbae6e9b2f69448b44bee732f45a01ca9bea4",
+  "waves": [
+   [
+    "p0"
+   ],
+   [
+    "p1",
+    "p2"
+   ],
+   [
+    "p3",
+    "p4"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p0",
+    "p2",
+    "p4"
+   ],
+   "total": 108
+  },
+  "topBlocker": "p0",
+  "releasable": [
+   "p0"
+  ]
+ },
+ "f13-mix13": {
+  "graphHash": "0fac6f2fd8d9e27f2dd03a105f05426271f4e2c0bd538af48e96540ff1886319",
+  "waves": [
+   [
+    "p0",
+    "p1",
+    "p3",
+    "p5"
+   ],
+   [
+    "p2",
+    "p4"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p3",
+    "p4"
+   ],
+   "total": 117
+  },
+  "topBlocker": "p3",
+  "releasable": [
+   "p0",
+   "p1",
+   "p3",
+   "p5"
+  ]
+ },
+ "f14-mix14": {
+  "graphHash": "93bb02b58c9ef3b71221c1cdfd2464c1782be68902cbd772a477227a16309447",
+  "waves": [
+   [
+    "p0",
+    "p2",
+    "p4",
+    "p6"
+   ],
+   [
+    "p1",
+    "p3",
+    "p5"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p4",
+    "p5"
+   ],
+   "total": 154
+  },
+  "topBlocker": "p4",
+  "releasable": [
+   "p0",
+   "p2",
+   "p4",
+   "p6"
+  ]
+ },
+ "f15-mix15": {
+  "graphHash": "e97c28917ffbd7f8c206220760eb55640a35f49b632d75a5941da52c0f45d261",
+  "waves": [
+   [
+    "p0",
+    "p1"
+   ],
+   [
+    "p2"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p1",
+    "p2"
+   ],
+   "total": 75
+  },
+  "topBlocker": "p1",
+  "releasable": [
+   "p0",
+   "p1"
+  ]
+ },
+ "f16-mix16": {
+  "graphHash": "846b305098bcda8f00095c8a036fb91a992f05b09519ef7cb54452af1c4b99c7",
+  "waves": [
+   [
+    "p0",
+    "p2"
+   ],
+   [
+    "p1",
+    "p3"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p2",
+    "p3"
+   ],
+   "total": 112
+  },
+  "topBlocker": "p2",
+  "releasable": [
+   "p0",
+   "p2"
+  ]
+ },
+ "f17-mix17": {
+  "graphHash": "4b37b8c034f62f9af17a410b2e213deaabfc1b997f08b5e8b6955eff5d4f1f5b",
+  "waves": [
+   [
+    "p0",
+    "p1",
+    "p3"
+   ],
+   [
+    "p2",
+    "p4"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p3",
+    "p4"
+   ],
+   "total": 153
+  },
+  "topBlocker": "p3",
+  "releasable": [
+   "p0",
+   "p1",
+   "p3"
+  ]
+ },
+ "f18-mix18": {
+  "graphHash": "68b48a2968210fa23aba7c32ef2903eabbc46800ea2db070e47eb8c0d8ef5a1e",
+  "waves": [
+   [
+    "p0"
+   ],
+   [
+    "p1",
+    "p2"
+   ],
+   [
+    "p3",
+    "p4"
+   ],
+   [
+    "p5"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p0",
+    "p2",
+    "p4",
+    "p5"
+   ],
+   "total": 270
+  },
+  "topBlocker": "p0",
+  "releasable": [
+   "p0"
+  ]
+ },
+ "f19-mix19": {
+  "graphHash": "f4928f5d1ba613071a2eb813347191afb6eea813defd554096d8c74d6d64f666",
+  "waves": [
+   [
+    "p0",
+    "p1",
+    "p3",
+    "p5"
+   ],
+   [
+    "p2",
+    "p4",
+    "p6"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p5",
+    "p6"
+   ],
+   "total": 247
+  },
+  "topBlocker": "p5",
+  "releasable": [
+   "p0",
+   "p1",
+   "p3",
+   "p5"
+  ]
+ },
+ "f20-mix20": {
+  "graphHash": "0f19bef0de09f3104c1a9bbc7dd592db0de92519109e5e7142aa61f4fdc10efc",
+  "waves": [
+   [
+    "p0",
+    "p2"
+   ],
+   [
+    "p1"
+   ]
+  ],
+  "criticalPath": {
+   "path": [
+    "p0",
+    "p1"
+   ],
+   "total": 60
+  },
+  "topBlocker": "p0",
+  "releasable": [
+   "p0",
+   "p2"
+  ]
+ }
+}
