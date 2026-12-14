@@ -1,0 +1,34 @@
+{
+ "id": "f16-mix16",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "p0",
+   "payee": "P0",
+   "amount": 16,
+   "dependsOn": []
+  },
+  {
+   "id": "p1",
+   "payee": "P1",
+   "amount": 32,
+   "dependsOn": [
+    "p0"
+   ]
+  },
+  {
+   "id": "p2",
+   "payee": "P2",
+   "amount": 48,
+   "dependsOn": []
+  },
+  {
+   "id": "p3",
+   "payee": "P3",
+   "amount": 64,
+   "dependsOn": [
+    "p2"
+   ]
+  }
+ ]
+}
