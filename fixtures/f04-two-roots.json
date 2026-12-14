@@ -1,0 +1,27 @@
+{
+ "id": "f04-two-roots",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "x",
+   "payee": "X",
+   "amount": 5,
+   "dependsOn": []
+  },
+  {
+   "id": "y",
+   "payee": "Y",
+   "amount": 7,
+   "dependsOn": []
+  },
+  {
+   "id": "z",
+   "payee": "Z",
+   "amount": 9,
+   "dependsOn": [
+    "x",
+    "y"
+   ]
+  }
+ ]
+}
