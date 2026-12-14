@@ -9,7 +9,8 @@
     "demo": "node src/demo.mjs",
     "test": "node --test",
     "setup:testnet": "node src/friendbot-setup.mjs",
-    "proof:donut": "node src/proof-donut.mjs"
+    "proof:donut": "node src/proof-donut.mjs",
+    "proof:close-usdc": "node src/proof-close-usdc.mjs"
   },
   "type": "module",
   "version": "0.1.0",
