@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-14",
+  "network": "testnet",
+  "plan": {
+    "id": "donut1",
+    "totalXlm": 127,
+    "graphHash": "32a17556d55e5fa447af35bdbe75220cece6e30b645c03c51e32447b99dea730",
+    "waves": [
+      [
+        "flour",
+        "sugar"
+      ],
+      [
+        "baker"
+      ],
+      [
+        "packer"
+      ],
+      [
+        "courier"
+      ],
+      [
+        "seller"
+      ]
+    ]
+  },
+  "accounts": {
+    "payer": "GAS32JHFJSRTYAIVZDBYCYR5BHJK22MNC5GIFMFZVXJRBEGG7HTLCRQ4",
+    "coordinator": "GCUEO56AXT674RRMKCPV4X2ZI6PT5NH3DMSZS3A42GKZVZAMHPQNQ53L",
+    "recipients": {
+      "flour": "GCC7MEOL7FVUBWCRGSEAAJPX4IEUJKOVUIA6K72DWWUD7BPJX4YHJVUN",
+      "sugar": "GCOOIWVQC7SIXVYYX6ZIARYDPZRBLGVCAU3LCGVOFIUBV4HXL5LWNKX2",
+      "baker": "GBCEKDFMRNNYAAIR45UOCVONPV2BQABJNGCC2ARA2NKG27A5XRDMD56H",
+      "packer": "GAE5YM4UMCZPGJ54DLVSA3BHAPH64UMF4WONJCSIHXBUTRYQUKTV25CE",
+      "courier": "GBJYC4HQTMWQ62XV7QRAIJUJOPY5MFGX7CRU5DKQXLOEI6ZF33XRFWVY",
+      "seller": "GBCB3ZK4X5W2Z45G3H2VFEMKCJDO6ZGLE55EF5RKU2OMIJZLEJA2B3BU"
+    }
+  },
+  "payerEqualsCoordinator": false,
+  "atomicWave1": {
+    "hash": "a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f",
+    "ledger": 6247872,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f",
+    "memoHash": "135da5a080c4ac7a783684fe1948f58d9061f17ad8d095c7e2736aa8d5194b6c",
+    "snapshot": {
+      "spec": 1,
+      "planId": "donut1",
+      "asset": "XLM",
+      "wave": 1,
+      "graphHash": "32a17556d55e5fa447af35bdbe75220cece6e30b645c03c51e32447b99dea730",
+      "criticalPath": [
+        "flour",
+        "baker",
+        "packer",
+        "courier",
+        "seller"
+      ],
+      "payouts": [
+        {
+          "id": "flour",
+          "payee": "Flour supplier",
+          "destination": "GCC7MEOL7FVUBWCRGSEAAJPX4IEUJKOVUIA6K72DWWUD7BPJX4YHJVUN",
+          "amountStroops": "400000000",
+          "dependsOn": []
+        },
+        {
+          "id": "sugar",
+          "payee": "Sugar supplier",
+          "destination": "GCOOIWVQC7SIXVYYX6ZIARYDPZRBLGVCAU3LCGVOFIUBV4HXL5LWNKX2",
+          "amountStroops": "150000000",
+          "dependsOn": []
+        }
+      ],
+      "totalStroops": "550000000"
+    },
+    "operations": [
+      {
+        "type": "payment",
+        "payoutId": "flour",
+        "destination": "GCC7MEOL7FVUBWCRGSEAAJPX4IEUJKOVUIA6K72DWWUD7BPJX4YHJVUN",
+        "asset": "XLM",
+        "amount": "40.0000000",
+        "amountStroops": "400000000"
+      },
+      {
+        "type": "payment",
+        "payoutId": "sugar",
+        "destination": "GCOOIWVQC7SIXVYYX6ZIARYDPZRBLGVCAU3LCGVOFIUBV4HXL5LWNKX2",
+        "asset": "XLM",
+        "amount": "15.0000000",
+        "amountStroops": "150000000"
+      }
+    ],
+    "totalXlm": "55.0000000"
+  },
+  "escrow": {
+    "contractId": "CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26",
+    "nativeSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "basketXlm": 127,
+    "tx": {
+      "uploadWasm": "9f0af95a8517b29420fe835b13f676a928f37bad05cf6b3f5ade0d2e4d3388b5",
+      "deploy": "ca0b2855b9724118a333a576075b40e347d53a6bd0a33b3b744a030968703a85",
+      "init": "4a799a9b94b4488397cc1f90eda7bf50190ec599583d0521cb84fe3173ae4f92",
+      "deposit": "406950cb5303685abbf646fca3b28bae21181ad2d9f82718e87f929d5ab464ae",
+      "releases": {
+        "wave0": "778bc6dbdc3ff86f26eb9ff42b47130c316b3e7afc1c2fe5fff0594d6239d3cb",
+        "wave1": "a62cbb4d33eedf273a5cf857f274f5f8450d08ad6e9e756e9a763c59c7187983",
+        "wave2": "26678b4ed88417d9f03906711e389d55eaaa4308421ba00feb6cfc0c18837619",
+        "wave3": "1906cdfbd8ea6e789d804a342d4c4cac91dc8d150c9191b20d803bcd1e544d0c",
+        "wave4": "055c9f78164a9aafc46adf4d9eb28076f7f60e9edfcb9f80b1097800b087d259"
+      },
+      "attests": {
+        "flour->baker": "5bd0b87b80b227d1aa2879c35097262749076c5fad0f77ae340320f9efec56b6",
+        "sugar->baker": "b55f0020a15a383f8a10791197313b9bb64fa136de7cc5c7be42e78f75f4ba4b",
+        "baker->packer": "231f981c68331d87438f03f11949346838b66e264eb6ab5bf219f509fb48c5fd",
+        "packer->courier": "904a5de7f4e961857db8302e77bed64bd1131e329e52a5439d37a405c12a24d4",
+        "courier->seller": "e0338b1a7cd9c32bc38058264d809da5579d3d2188b8c34cec3b4bd6aa39250f"
+      },
+      "close": "79cbb91e59b450c76197367f01bfbabe25e3c9d446351d3a578de8e0b6db58cb"
+    },
+    "attestBeforeReleaseSimulation": "HostError: Error(Contract, #15)",
+    "earlyReleaseWave1Simulation": "HostError: Error(Contract, #7)",
+    "closeRefundStroops": "0"
+  }
+}
