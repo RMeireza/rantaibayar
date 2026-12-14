@@ -1,0 +1,54 @@
+{
+ "id": "f19-mix19",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "p0",
+   "payee": "P0",
+   "amount": 19,
+   "dependsOn": []
+  },
+  {
+   "id": "p1",
+   "payee": "P1",
+   "amount": 38,
+   "dependsOn": []
+  },
+  {
+   "id": "p2",
+   "payee": "P2",
+   "amount": 57,
+   "dependsOn": [
+    "p1"
+   ]
+  },
+  {
+   "id": "p3",
+   "payee": "P3",
+   "amount": 76,
+   "dependsOn": []
+  },
+  {
+   "id": "p4",
+   "payee": "P4",
+   "amount": 95,
+   "dependsOn": [
+    "p3"
+   ]
+  },
+  {
+   "id": "p5",
+   "payee": "P5",
+   "amount": 114,
+   "dependsOn": []
+  },
+  {
+   "id": "p6",
+   "payee": "P6",
+   "amount": 133,
+   "dependsOn": [
+    "p5"
+   ]
+  }
+ ]
+}
