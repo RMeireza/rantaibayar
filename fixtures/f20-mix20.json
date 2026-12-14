@@ -1,0 +1,26 @@
+{
+ "id": "f20-mix20",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "p0",
+   "payee": "P0",
+   "amount": 20,
+   "dependsOn": []
+  },
+  {
+   "id": "p1",
+   "payee": "P1",
+   "amount": 40,
+   "dependsOn": [
+    "p0"
+   ]
+  },
+  {
+   "id": "p2",
+   "payee": "P2",
+   "amount": 60,
+   "dependsOn": []
+  }
+ ]
+}
