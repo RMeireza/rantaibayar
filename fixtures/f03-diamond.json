@@ -1,0 +1,37 @@
+{
+ "id": "f03-diamond",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "a",
+   "payee": "A",
+   "amount": 10,
+   "dependsOn": []
+  },
+  {
+   "id": "b",
+   "payee": "B",
+   "amount": 10,
+   "dependsOn": [
+    "a"
+   ]
+  },
+  {
+   "id": "c",
+   "payee": "C",
+   "amount": 10,
+   "dependsOn": [
+    "a"
+   ]
+  },
+  {
+   "id": "d",
+   "payee": "D",
+   "amount": 10,
+   "dependsOn": [
+    "b",
+    "c"
+   ]
+  }
+ ]
+}
