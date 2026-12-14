@@ -1,0 +1,68 @@
+{
+ "id": "f06-deep",
+ "asset": "XLM",
+ "payouts": [
+  {
+   "id": "n0",
+   "payee": "N0",
+   "amount": 1,
+   "dependsOn": []
+  },
+  {
+   "id": "n1",
+   "payee": "N1",
+   "amount": 2,
+   "dependsOn": [
+    "n0"
+   ]
+  },
+  {
+   "id": "n2",
+   "payee": "N2",
+   "amount": 3,
+   "dependsOn": [
+    "n1"
+   ]
+  },
+  {
+   "id": "n3",
+   "payee": "N3",
+   "amount": 4,
+   "dependsOn": [
+    "n2"
+   ]
+  },
+  {
+   "id": "n4",
+   "payee": "N4",
+   "amount": 5,
+   "dependsOn": [
+    "n3"
+   ]
+  },
+  {
+   "id": "n5",
+   "payee": "N5",
+   "amount": 6,
+   "dependsOn": [
+    "n4"
+   ]
+  },
+  {
+   "id": "n6",
+   "payee": "N6",
+   "amount": 7,
+   "dependsOn": [
+    "n5"
+   ]
+  },
+  {
+   "id": "n7",
+   "payee": "N7",
+   "amount": 8,
+   "dependsOn": [
+    "n6"
+   ]
+  }
+ ]
+}
