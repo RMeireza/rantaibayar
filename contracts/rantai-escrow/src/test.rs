@@ -209,3 +209,74 @@ fn attest_requires_dependent_recipient_auth() {
     // Positive recipient-auth path is exercised on testnet in
     // src/proof-donut.mjs (each attest tx is signed by the recipient).
 }
+
+// --- trust-model tests: what a malicious coordinator / supplier cannot do ---
+
+#[test]
+fn replan_cannot_bypass_attestation_gate() {
+    let f = fixture();
+    // Coordinator tries to move b (depends on a) into wave 0 so it could
+    // release without b attesting a's delivery: dep must stay in a
+    // strictly earlier wave, so the replan is rejected as a bad graph.
+    assert_contract_error!(
+        f.client.try_replan(
+            &Vec::from_array(&f.env, [0u32, 0u32]),
+            &Bytes::from_array(&f.env, &[9u8; 32])
+        ),
+        Error::BadGraph
+    );
+    // And b is still locked.
+    assert!(!f.client.wave_releasable(&1));
+    assert_contract_error!(f.client.try_release(&1), Error::WaveLocked);
+    assert_eq!(f.token.balance(&f.b), 0);
+}
+
+#[test]
+fn replan_cannot_redirect_recipients_or_amounts() {
+    let f = fixture();
+    // A legal replan (extra empty-free wave shift) changes wave assignment
+    // only: recipients and amounts pinned at deposit are untouched, so the
+    // coordinator has no redirect path.
+    let n = f.client.replan(
+        &Vec::from_array(&f.env, [0u32, 1u32]),
+        &Bytes::from_array(&f.env, &[9u8; 32]),
+    );
+    assert_eq!(n, 2);
+    assert_eq!(f.client.get_node(&0).recipient, f.a);
+    assert_eq!(f.client.get_node(&0).amount, 500);
+    assert_eq!(f.client.get_node(&1).recipient, f.b);
+    assert_eq!(f.client.get_node(&1).amount, 400);
+}
+
+#[test]
+fn close_without_coordinator_auth_fails_and_refund_stays_put() {
+    let f = fixture();
+    f.client.release(&0);
+    f.env.set_auths(&[]); // disable mock_all_auths
+    assert!(f.client.try_close().is_err());
+    // Nothing moved: pending 400 still escrowed, payer not refunded early
+    // by an unauthenticated caller, basket still open.
+    assert_eq!(f.token.balance(&f.cid), 400);
+    assert_eq!(f.token.balance(&f.payer), 9_100);
+    assert!(!f.client.get_basket().closed);
+}
+
+#[test]
+fn supplier_cannot_self_attest_own_delivery() {
+    let f = fixture();
+    f.client.release(&0); // under mock_all_auths from fixture
+    f.env.set_auths(&[]); // disable mock_all_auths
+    // Only the supplier (a, the dep's payee) authorizes: attest must fail
+    // because the dependent recipient (b) did not sign.
+    f.client.mock_auths(&[MockAuth {
+        address: &f.a,
+        invoke: &MockAuthInvoke {
+            contract: &f.cid,
+            fn_name: "attest",
+            args: (0u32, 1u32).into_val(&f.env),
+            sub_invokes: &[],
+        },
+    }]);
+    assert!(f.client.try_attest(&0, &1).is_err());
+    assert!(!f.client.is_attested(&0, &1));
+}

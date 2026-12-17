@@ -12,6 +12,19 @@ paying the head late idles everyone downstream. Today this is coordinated by
 WhatsApp messages and memory, with no enforceable order and no shared record
 of "delivery confirmed, next payment unlocked."
 
+## The buyer (B2B / cooperative framing)
+The payer is the customer, not the vendors: a cooperative or warung-group
+treasurer, a reseller-network/distributor ops lead, or a small producer
+funding one batch across ingredient, production, packing, and delivery
+vendors. That buyer already holds the pot and carries the dispute risk, so
+escrowed-up-front proof, enforced release order, and a signed
+attestation/payment trail are worth paying for in a way a consumer wallet
+feature is not. Vendors are recipients: one Stellar account, one
+attestation signature per delivery. Wedge to test first (hypothesis, not
+evidence): a cooperative treasurer running repeated batches for member
+stalls, where the same vendor chain recurs and the audit trail has a
+standing audience. Pricing is untested; no number is claimed here.
+
 ## Why not a spreadsheet + WhatsApp group?
 
 A spreadsheet records intent; it cannot hold funds, enforce release order, or
