@@ -25,9 +25,25 @@
  <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 3 · Courier 12 <b class="ok">Released</b></span> →
  <span style="border:1px solid #888;border-radius:1rem;padding:.4rem .8rem">Wave 4 · Seller 20 <b class="ok">Released</b></span>
 </div>
-<p>Early release before attestation is rejected on-chain: <code>Error(Contract, #7)</code> WAVE_LOCKED;
-attesting before the dependency is paid is rejected <code>Error(Contract, #15)</code> DepNotReleased.
+<p>Recorded testnet proof (not a live simulation): each wave above is the
+recorded donut-plan state, verifiable from the proof links below.
+Amounts are testnet XLM; at a fixed illustrative demo rate of
+1 XLM = Rp5,000 (printed here, not a live rate), the 127 XLM total is
+about Rp635,000 IDR equivalent, indicative only. Settlement asset in this
+proof is XLM; a separate USDC proof exists using self-issued testnet USDC
+(not Circle USDC), labelled as such wherever it appears.</p>
+<p>Trying to release a milestone payment before its upstream delivery is
+attested is rejected on-chain: <b>Milestone locked, waiting on upstream
+delivery</b> <small>(<code>Error(Contract, #7)</code> WAVE_LOCKED)</small>;
+attesting before the dependency is paid is likewise rejected
+<small>(<code>Error(Contract, #15)</code> DepNotReleased)</small>.
 Basket closed after full release, refund 0. Total 127 testnet XLM.</p>
+<h3>What if a vendor stalls?</h3>
+<p>Escrowed funds never go to the coordinator. Closing a batch refunds the
+payer only, proven on testnet below (5 of 9 XLM back to payer).
+Attestation events are public on-chain, so they stand as dispute evidence
+off-chain. A per-wave deadline with payer-triggered close after timeout is
+roadmap, not shipped, and is labelled that way in the README.</p>
 <ul>
 <li>Escrow contract: <a href="https://stellar.expert/explorer/testnet/contract/CA2QYVO5W26NTZC6IEMUHOFCXO7T2HH4FDQ47VQ6O7HF2NWOIMN6DX26">CA2QYVO5…DX26</a></li>
 <li>Atomic wave tx: <a href="https://stellar.expert/explorer/testnet/tx/a853a93be4de6179ea61877c05ac046daace91c29217387784a4805e3d080c1f">a853a93b…</a></li>
